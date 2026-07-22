@@ -4,6 +4,16 @@ A tiny Go (Gin) server that streams text back over Server-Sent Events the way an
 AI assistant does — token by token, at a configurable rate. Useful for testing
 how your UI handles streaming responses without burning real LLM tokens.
 
+## Hosted API
+
+A public instance is live, so you can point your UI at it without running anything:
+
+```
+https://stream-ai-production.up.railway.app/sse
+```
+
+See [Endpoint](#endpoint) for the request format, or run your own copy below.
+
 ## Run
 
 ```sh
@@ -42,7 +52,12 @@ data:[DONE]
 ## Examples
 
 ```sh
-# Default speed (20 tok/s)
+# Hosted instance — no setup needed
+curl -N -X POST https://stream-ai-production.up.railway.app/sse \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "Hello world"}'
+
+# Or run it locally (default 20 tok/s)
 curl -N -X POST http://localhost:8080/sse \
   -H 'Content-Type: application/json' \
   -d '{"text": "Hello world"}'
